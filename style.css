@@ -1,0 +1,317 @@
+/* Scenes: one stylesheet for the three pages.
+   Colours are the app's own light tokens (ios/Scenes/Theme.swift): paper, backdrop, ink and
+   film amber, with the dark viewfinder ground for the icon panel. System fonts only. */
+
+:root {
+  color-scheme: light;
+
+  --paper: #f7f4ee;
+  --backdrop: #efeae1;
+  --ink: #1c1a17;
+  --ink-2: #57534c;        /* secondary text: 6.8:1 on paper */
+  --rule: #d9d3c7;
+  --amber: #d9a441;        /* frame-line ticks only: too light for text */
+  --amber-deep: #8f6414;   /* link underlines: 4.6:1 on paper */
+  --finder: #141311;       /* the app's viewfinder ground */
+
+  --serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* spacing scale */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 24px;
+  --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+
+  --gutter: clamp(20px, 5vw, 48px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p, li { text-wrap: pretty; overflow-wrap: break-word; }
+p { margin: 0 0 var(--s4); }
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--amber-deep);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-color: currentColor; }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -100px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--s2) var(--s4);
+  border-radius: 6px;
+  z-index: 1;
+}
+.skip:focus { top: var(--s3); }
+
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Header and footer */
+
+.site-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding-block: var(--s5);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s3);
+  font: 500 1.375rem/1 var(--serif);
+  text-decoration: none;
+}
+.brand img {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px rgb(28 26 23 / 0.12);
+}
+
+.site-nav { display: flex; gap: var(--s5); }
+.site-nav a {
+  font-size: 0.9375rem;
+  text-decoration: none;
+  padding-block: var(--s2);
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  text-decoration-line: underline;
+  text-decoration-color: var(--amber-deep);
+}
+
+.site-foot {
+  margin-top: var(--s9);
+  /* the rule spans the content, not the gutters */
+  background: linear-gradient(var(--rule), var(--rule)) top center / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+  padding-block: var(--s6) var(--s7);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s3) var(--s5);
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+.site-foot p { margin: 0; }
+.site-foot nav { display: flex; gap: var(--s5); }
+
+/* Home */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--s8);
+  align-items: center;
+  padding-block: var(--s8) var(--s9);
+}
+
+.hero h1 {
+  font-size: clamp(2.375rem, 1.3rem + 3.4vw, 4rem);
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  max-width: 11em;
+}
+
+.lede {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  max-width: 32em;
+  margin-top: var(--s5);
+}
+
+.store {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s5);
+  margin-top: var(--s6);
+}
+
+.store-slot {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s3) var(--s5) var(--s3) var(--s4);
+  border: 1.5px dashed var(--ink-2);
+  border-radius: 12px;
+  margin: 0;
+}
+.store-slot .label {
+  font: 500 0.75rem/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.store-slot strong { font-weight: 600; font-size: 1.0625rem; line-height: 1.3; }
+
+.req { margin: 0; color: var(--ink-2); font-size: 0.9375rem; }
+
+/* The icon in a 35 mm frame, held by the app's viewfinder frame-lines. */
+.finder {
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  background: var(--finder);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+.finder .ticks {
+  position: relative;
+  width: 52%;
+  padding: 4%;
+  --arm: 22%;
+  --line: 2px;
+  background:
+    linear-gradient(var(--amber), var(--amber)) left top / var(--arm) var(--line),
+    linear-gradient(var(--amber), var(--amber)) left top / var(--line) var(--arm),
+    linear-gradient(var(--amber), var(--amber)) right top / var(--arm) var(--line),
+    linear-gradient(var(--amber), var(--amber)) right top / var(--line) var(--arm),
+    linear-gradient(var(--amber), var(--amber)) left bottom / var(--arm) var(--line),
+    linear-gradient(var(--amber), var(--amber)) left bottom / var(--line) var(--arm),
+    linear-gradient(var(--amber), var(--amber)) right bottom / var(--arm) var(--line),
+    linear-gradient(var(--amber), var(--amber)) right bottom / var(--line) var(--arm);
+  background-repeat: no-repeat;
+}
+.finder img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 22.5%;
+}
+
+.notes {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--s6);
+}
+
+.kicker {
+  font: 500 0.8125rem/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: 0 0 var(--s5);
+}
+
+.notes dl { margin: 0; }
+.notes dl > div {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 38rem);
+  gap: var(--s2) var(--s7);
+  padding-block: var(--s5);
+  border-top: 1px solid var(--rule);
+}
+.notes dl > div:first-child { border-top: 0; padding-top: 0; }
+.notes dt { font: 500 1.375rem/1.3 var(--serif); }
+.notes dd { margin: 0; }
+
+/* Privacy and support */
+
+.doc-head { padding-block: var(--s8) var(--s7); }
+.doc-head h1 {
+  font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.25rem);
+  letter-spacing: -0.01em;
+}
+.doc-head .meta {
+  font: 400 0.875rem/1.4 var(--mono);
+  color: var(--ink-2);
+  margin: var(--s3) 0 0;
+}
+.doc-head .lede { max-width: 36em; }
+
+.doc section {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 38rem);
+  gap: var(--s3) var(--s7);
+  padding-block: var(--s6);
+  border-top: 1px solid var(--rule);
+}
+.doc .body > * { margin: 0; }
+.doc .body > * + * { margin-top: var(--s4); }
+.doc .body > h2 + * { margin-top: var(--s3); }
+
+.doc h2 { font-size: 1.375rem; }
+.doc .side h2 { font-size: 1.25rem; }
+.doc .num {
+  font: 500 0.875rem/1.9 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  margin: 0;
+}
+.doc ul { padding-left: 1.2em; }
+.doc li { margin-bottom: var(--s2); }
+.doc li::marker { color: var(--amber-deep); }
+
+.path { font-weight: 600; }
+
+.mail {
+  font: 500 1.1875rem/1.4 var(--sans);
+}
+
+/* Narrow screens */
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s7);
+    padding-block: var(--s6) var(--s8);
+  }
+  .finder { max-width: 520px; }
+  .notes dl > div,
+  .doc section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .doc-head { padding-block: var(--s6) var(--s5); }
+  .doc .num { line-height: 1.2; }
+  .site-foot { margin-top: var(--s8); }
+}
+
+@media (max-width: 420px) {
+  .site-nav { gap: var(--s4); }
+  .lede { font-size: 1.125rem; }
+  .finder .ticks { width: 56%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: text-decoration-color 120ms ease-out; }
+}
